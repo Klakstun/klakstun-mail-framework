@@ -206,6 +206,30 @@
     await request(`/mails/${id}`, { method: "DELETE", token });
   }
 
+  async function searchMails(token, q) {
+    return request(`/mails/search?q=${encodeURIComponent(q)}`, { token });
+  }
+
+  async function saveDraft(token, { to = "", subject = "", text = "" }) {
+    return request("/mails/drafts", {
+      method: "POST",
+      body: { to, subject, text },
+      token,
+    });
+  }
+
+  async function updateDraft(token, id, { to = "", subject = "", text = "" }) {
+    return request(`/mails/drafts/${id}`, {
+      method: "PUT",
+      body: { to, subject, text },
+      token,
+    });
+  }
+
+  async function sendDraft(token, id) {
+    return request(`/mails/drafts/${id}/send`, { method: "POST", token });
+  }
+
   async function sendMail(token, { to, subject, text }) {
     const data = await request("/send", {
       method: "POST",
@@ -233,5 +257,6 @@
     checkHealth, register, login, me, logout,
     uploadAttachment, downloadAttachment, deleteAttachment, sendMail,
     mailbox, listMails, readMail, markRead, deleteMail,
+    searchMails, saveDraft, updateDraft, sendDraft,
   });
 })();

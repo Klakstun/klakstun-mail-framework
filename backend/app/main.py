@@ -35,7 +35,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=_get_cors_origins(),
     allow_credentials=False,
-    allow_methods=["GET", "OPTIONS", "POST", "DELETE"],
+    allow_methods=["GET", "OPTIONS", "POST", "PUT", "DELETE"],
     allow_headers=["Accept", "Content-Type", "Authorization"],
 )
 
@@ -253,6 +253,71 @@ async def list_mails(
     return {"folder": folder, "mails": [_summary(m) for m in items]}
 
 
+class DraftRequest(BaseModel):
+    to: str = ""
+    subject: str = ""
+    text: str = ""
+
+
+@app.get("/mails/search")
+async def search_mails(
+    q: str = "",
+    authorization: str = Header(default=""),
+) -> dict:
+    """Case-insensitive search across subject / sender / recipients / body."""
+    user = _require_user(authorization)
+    items = mails.search_mails(user["id"], q)
+    return {"query": q, "mails": [_summary(m) for m in items]}
+
+
+@app.post("/mails/drafts", status_code=201)
+async def save_draft(payload: DraftRequest, authorization: str = Header(default="")) -> dict:
+    """Create a draft. ``to`` may be empty — a draft is a draft."""
+    user = _require_user(authorization)
+    mail = mails.add_mail(
+        user["id"],
+        folder="drafts",
+        recipients=payload.to.strip(),
+        subject=payload.subject.strip(),
+        body=payload.text,
+    )
+    return {"mail": mail}
+
+
+@app.put("/mails/drafts/{mail_id}")
+async def update_draft(mail_id: int, payload: DraftRequest, authorization: str = Header(default="")) -> dict:
+    user = _require_user(authorization)
+    existing = mails.get_mail(user["id"], mail_id)
+    if existing is None or existing["folder"] != "drafts":
+        raise HTTPException(status_code=404, detail="草稿不存在。")
+    mails.update_mail(
+        user["id"], mail_id,
+        recipients=payload.to.strip(),
+        subject=payload.subject.strip(),
+        body=payload.text,
+    )
+    return {"mail": mails.get_mail(user["id"], mail_id)}
+
+
+@app.post("/mails/drafts/{mail_id}/send")
+async def send_draft(mail_id: int, authorization: str = Header(default="")) -> dict:
+    """Send a draft through the provider, then file it under 'sent'."""
+    user = _require_user(authorization)
+    draft = mails.get_mail(user["id"], mail_id)
+    if draft is None or draft["folder"] != "drafts":
+        raise HTTPException(status_code=404, detail="草稿不存在。")
+    if not draft["recipients"] or not draft["subject"].strip() or not draft["body"].strip():
+        raise HTTPException(status_code=422, detail="收件人、主题、正文都要填。")
+
+    try:
+        sent = mailer.send(draft["recipients"], draft["subject"], draft["body"])
+    except mailer.MailError as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+    mails.update_mail(user["id"], mail_id, folder="sent", is_read=True)
+    return {"id": sent.id, "subject": sent.subject}
+
+
 @app.get("/mails/{mail_id}")
 async def read_mail(mail_id: int, authorization: str = Header(default="")) -> dict:
     user = _require_user(authorization)
@@ -313,8 +378,6 @@ class SendMailResponse(BaseModel):
 @app.post("/send", response_model=SendMailResponse, status_code=201)
 async def send_mail(payload: SendMailRequest, authorization: str = Header(default="")) -> SendMailResponse:
     """Send a plain-text mail through the configured provider."""
-    _require_user(authorization)
-
     to = payload.to.strip()
     subject = payload.subject.strip()
     text = payload.text
@@ -326,10 +389,22 @@ async def send_mail(payload: SendMailRequest, authorization: str = Header(defaul
     if not text.strip():
         raise HTTPException(status_code=422, detail="正文不能为空。")
 
+    user = _require_user(authorization)
+
     try:
         sent = mailer.send(to, subject, text)
     except mailer.MailError as exc:
         raise HTTPException(status_code=502, detail=str(exc))
+
+    mails.add_mail(
+        user["id"],
+        folder="sent",
+        sender="me",
+        recipients=to,
+        subject=subject,
+        body=text,
+        is_read=True,
+    )
 
     return SendMailResponse(id=sent.id, to=sent.to, subject=sent.subject)
 

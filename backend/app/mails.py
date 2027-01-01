@@ -138,6 +138,42 @@ def move_mail(user_id: int, mail_id: int, folder: str) -> bool:
         return cur.rowcount > 0
 
 
+def update_mail(user_id: int, mail_id: int, **fields) -> bool:
+    """Update allowed fields on a mail. Returns False if nothing matched."""
+    allowed = {"folder", "sender", "recipients", "subject", "body", "body_html", "is_read"}
+    updates = {k: v for k, v in fields.items() if k in allowed}
+    if not updates:
+        return False
+    if "folder" in updates and updates["folder"] not in FOLDERS:
+        raise ValueError(f"unknown folder: {updates['folder']}")
+
+    cols = ", ".join(f"{k} = ?" for k in updates)
+    values = list(updates.values()) + [mail_id, user_id]
+    with _LOCK, users._connect() as conn:
+        cur = conn.execute(
+            f"UPDATE mails SET {cols} WHERE id = ? AND user_id = ?", values
+        )
+        conn.commit()
+        return cur.rowcount > 0
+
+
+def search_mails(user_id: int, query: str, limit: int = 50) -> list[dict]:
+    """Case-insensitive substring search over subject, sender, recipients, body."""
+    q = (query or "").strip()
+    if not q:
+        return []
+    like = f"%{q.lower()}%"
+    with _LOCK, users._connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM mails WHERE user_id = ? AND ("
+            "lower(subject) LIKE ? OR lower(sender) LIKE ? "
+            "OR lower(recipients) LIKE ? OR lower(body) LIKE ?) "
+            "ORDER BY received_at DESC, id DESC LIMIT ?",
+            (user_id, like, like, like, like, min(max(limit, 1), 200)),
+        ).fetchall()
+        return [_row_to_dict(r) for r in rows]
+
+
 def delete_mail(user_id: int, mail_id: int) -> bool:
     with _LOCK, users._connect() as conn:
         cur = conn.execute("DELETE FROM mails WHERE id = ? AND user_id = ?", (mail_id, user_id))
