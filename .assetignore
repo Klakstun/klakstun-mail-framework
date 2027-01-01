@@ -1,0 +1,28 @@
+# Never include local secrets
+.env
+.env.*
+
+# Source-control metadata and development-only files
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+*.tmp
+
+# Project documentation and build tooling are not runtime assets
+docs/
+tests/
+tools/
+README.md
+.gitignore
+.assetignore
+
+# Keep the sample environment file out of deployment bundles
+.env.example
+
+# Private technical notes
+.docs/

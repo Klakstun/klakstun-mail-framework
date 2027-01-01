@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ff">
+  <title>Klakstun Mail</title>
+  <link rel="stylesheet" href="https://m.klakstun.xyz/material3.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="mail-panel" aria-labelledby="page-title">
+      <p class="eyebrow">MAIL SERVICE</p>
+      <h1 id="page-title">Klakstun Mail</h1>
+      <p class="muted">A simple account interface prototype.</p>
+
+      <form id="account-form" novalidate>
+        <label for="username">Email username</label>
+        <div class="address-field">
+          <input id="username" name="username" type="text"
+                 autocomplete="username" placeholder="user">
+          <span aria-hidden="true">@klakstun.xyz</span>
+        </div>
+        <p class="hint">Example address: user@klakstun.xyz</p>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="new-password" placeholder="Enter a password">
+
+        <button type="submit">Continue</button>
+        <p id="form-message" class="hint" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
