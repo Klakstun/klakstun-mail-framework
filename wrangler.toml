@@ -2,6 +2,10 @@ name = "klakstun-mail-framework"
 main = "worker-api/index.js"
 compatibility_date = "2027-01-01"
 
+# 静态资源：前端页面由 Worker 直接发
+[assets]
+directory = "./frontend"
+
 # D1：users / sessions / mails
 [[d1_databases]]
 binding = "DB"
