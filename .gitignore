@@ -36,3 +36,7 @@ Thumbs.db
 # Uploaded objects (local storage backend)
 storage/
 backend/storage/
+
+# Wrangler / Workers
+node_modules/
+.wrangler/
