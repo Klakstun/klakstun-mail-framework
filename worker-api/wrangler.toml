@@ -6,7 +6,7 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "klakstun-mail"
-database_id = "REPLACE_ME"
+database_id = "8b1fdadc-d9c9-4460-be2a-2759f84fabde"
 
 # R2 桶：附件
 [[r2_buckets]]
