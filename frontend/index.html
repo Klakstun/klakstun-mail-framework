@@ -194,8 +194,10 @@
   <header class="topbar">
     <div class="brand"><div class="brandmark" aria-hidden="true">K</div><span>Klakstun Mail</span></div>
     <div class="top-actions">
-      <span class="language">简体中文</span>
-      <button class="iconbtn" id="themeToggle" type="button" aria-label="切换深色主题" title="切换主题">☾</button>
+      <button variant="icon" id="themeToggle" type="button"
+  aria-label="切换深色主题" title="切换主题" aria-pressed="false">
+  <img id="themeIcon" src="./assets/icons/moon.svg" alt="">
+</button>
     </div>
   </header>
 
@@ -207,7 +209,7 @@
       <div class="features">
         <div class="feature">
           <div class="feature-icon" aria-hidden="true">✉</div>
-          <div><strong>专属邮箱地址</strong><small>使用你喜欢的用户名，拥有 @klakstun.xyz 邮箱。</small></div>
+          <div><strong>专属你的邮箱地址</strong><small>使用你sukidesu的用户名，拥有 @klakstun.xyz 邮箱。</small></div>
         </div>
         <div class="feature">
           <div class="feature-icon" aria-hidden="true">⌁</div>
@@ -319,7 +321,11 @@
       $("themeToggle").addEventListener("click", () => {
         const dark = document.documentElement.dataset.theme !== "dark";
         document.documentElement.dataset.theme = dark ? "dark" : "light";
-        $("themeToggle").textContent = dark ? "☀" : "☾";
+        $("themeIcon").src = dark
+  ? "./assets/icons/sun.svg"
+  : "./assets/icons/moon.svg";
+
+$("themeToggle").setAttribute("aria-pressed", String(dark));
         $("themeToggle").setAttribute("aria-label", dark ? "切换浅色主题" : "切换深色主题");
         document.querySelector('meta[name="theme-color"]').content = dark ? "#141218" : "#f7f2fa";
       });
