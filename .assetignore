@@ -9,9 +9,13 @@
 venv/
 __pycache__/
 .pytest_cache/
+node_modules/
 *.pyc
 *.log
 *.tmp
+
+# Backend source must never enter the static asset bundle
+backend/
 
 # Project documentation and build tooling are not runtime assets
 docs/
@@ -21,8 +25,13 @@ README.md
 .gitignore
 .assetignore
 
-# Keep the sample environment file out of deployment bundles
-.env.example
+# Build output and local editor files
+dist/
+build/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
 # Private technical notes
 .docs/
