@@ -1,0 +1,6 @@
+name = "klakstun-mail-email"
+main = "email-worker.js"
+compatibility_date = "2027-01-01"
+
+[vars]
+INBOUND_URL = "https://mail.klakstun.xyz/inbound"
