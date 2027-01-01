@@ -26,3 +26,13 @@ Thumbs.db
 
 # Private technical notes
 .docs/
+
+# Local account database
+*.db
+*.sqlite3
+# wtf
+*.tar
+
+# Uploaded objects (local storage backend)
+storage/
+backend/storage/

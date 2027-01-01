@@ -128,6 +128,13 @@
       align-items: center;
       min-height: calc(100vh - 96px);
     }
+    main.app-mode {
+      display: block;
+      max-width: 860px;
+      padding-top: 18px;
+    }
+    main.app-mode .intro,
+    main.app-mode .auth-view { display: none !important; }
 
     /* 左侧介绍 */
     .intro { padding: 16px 0; }
@@ -318,6 +325,128 @@
     .field { position: relative; }
     .helper { transition: color .2s; }
 
+
+
+
+    .attach { margin-top: 14px; }
+    .attach[hidden] { display: none !important; }
+    .attach-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .attach-head strong { font-size: 13px; }
+    .attach-note { font-size: 11px; color: var(--on-surface-variant); }
+    #attachInput { font-size: 12px; max-width: 100%; }
+    .attach-list { margin-top: 10px; display: grid; gap: 6px; }
+    .attach-item {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface-high); border-radius: 12px;
+      padding: 8px 12px; font-size: 12px;
+    }
+    .attach-item .name { flex: 1; min-width: 0; word-break: break-all; }
+    .attach-item button {
+      border: 0; background: transparent; color: var(--primary);
+      font-family: inherit; font-size: 12px; cursor: pointer; padding: 4px 6px;
+    }
+
+    .send { margin-top: 16px; }
+    .send[hidden] { display: none !important; }
+    .send .field { margin: 12px 0; }
+    .send .field label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--on-surface-variant); margin: 0 0 6px 3px;
+    }
+    .send .inp {
+      width: 100%; min-height: 46px;
+      border: 1px solid var(--outline); border-radius: 12px;
+      background: var(--surface); color: var(--on-surface);
+      font-family: inherit; font-size: 14px; padding: 0 12px;
+      outline: none; transition: border-color .18s, box-shadow .18s;
+    }
+    .send textarea.inp { padding: 10px 12px; min-height: 92px; resize: vertical; line-height: 1.6; }
+    .send .inp:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+    .send-btn {
+      width: 100%; height: 46px; border: 0; border-radius: 999px;
+      background: var(--primary); color: var(--on-primary);
+      font-family: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+    }
+    .send-btn:disabled { opacity: .6; cursor: default; }
+
+    .mailbox { margin-top: 16px; }
+    .mailbox[hidden] { display: none !important; }
+    .folders { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .folder-btn {
+      border: 1px solid var(--outline); background: transparent;
+      color: var(--on-surface-variant); border-radius: 999px;
+      font-family: inherit; font-size: 12px; padding: 6px 12px; cursor: pointer;
+    }
+    .folder-btn[aria-selected="true"] {
+      background: var(--primary-container); color: var(--on-primary-container);
+      border-color: transparent; font-weight: 650;
+    }
+    .mail-list { display: grid; gap: 6px; }
+    .mail-item {
+      text-align: left; width: 100%; border: 0; cursor: pointer;
+      background: var(--surface-high); color: inherit;
+      border-radius: 12px; padding: 10px 12px; font-family: inherit;
+      display: grid; gap: 2px;
+    }
+    .mail-item:hover { background: var(--surface-container); }
+    .mail-item.unread { border-left: 3px solid var(--primary); }
+    .mail-item .from { font-size: 12px; color: var(--on-surface-variant); }
+    .mail-item .subj { font-size: 13.5px; font-weight: 600; }
+    .mail-item .when { font-size: 11px; color: var(--on-surface-variant); }
+    .mail-view {
+      background: var(--surface-high); border-radius: 14px; padding: 14px;
+      font-size: 13px; line-height: 1.65; margin-top: 8px;
+    }
+    .mail-view h4 { margin: 0 0 4px; font-size: 15px; }
+    .mail-view .meta { font-size: 11.5px; color: var(--on-surface-variant); margin-bottom: 10px; }
+    .mail-view .body { white-space: pre-wrap; word-break: break-word; }
+    .mail-view .actions { margin-top: 12px; display: flex; gap: 8px; }
+    .mail-view .actions button {
+      border: 0; background: transparent; color: var(--primary);
+      font-family: inherit; font-size: 12.5px; cursor: pointer; padding: 4px 6px;
+    }
+    .mail-empty { font-size: 12.5px; color: var(--on-surface-variant); padding: 14px; text-align: center; }
+
+    /* ============ 应用视图（登录后） ============ */
+    .auth-view[hidden], .app-view[hidden] { display: none !important; }
+    .app-view { display: block; }
+    .app-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .app-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .app-email { font-size: 13px; font-weight: 600; word-break: break-all; }
+    .app-logout {
+      border: 0; background: transparent; color: var(--primary);
+      font-family: inherit; font-size: 13px; font-weight: 650;
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; flex: none;
+    }
+    .app-logout:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+
+    .app-nav { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
+    .app-nav::-webkit-scrollbar { display: none; }
+    .app-tab {
+      flex: none; display: flex; align-items: center; gap: 7px;
+      height: 42px; padding: 0 16px; border: 0; border-radius: 12px;
+      background: transparent; color: var(--on-surface-variant);
+      font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .app-tab:hover { background: var(--surface-high); }
+    .app-tab[aria-selected="true"] {
+      background: var(--primary-container); color: var(--on-primary-container);
+    }
+    .app-panel[hidden] { display: none !important; }
+    .account-card { display: grid; gap: 8px; }
+    .account-row {
+      display: flex; justify-content: space-between; gap: 12px;
+      background: var(--surface-high); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px;
+    }
+    .account-row span { color: var(--on-surface-variant); }
     /* 提交 */
     .submit-action {
       width: 100%; height: 54px; margin-top: 10px;
@@ -555,6 +684,9 @@
   </header>
 
   <main>
+
+    <!-- ============ 登录前：介绍 + 表单 ============ -->
+    <div class="auth-view" id="authView">
     <section class="intro" aria-labelledby="intro-title">
       <div class="eyebrow">YOUR MAIL, YOUR SPACE</div>
       <h1 id="intro-title">让沟通，回到<br><span>简单而自由。</span></h1>
@@ -646,6 +778,77 @@
         </span>
       </div>
     </section>
+    </div>
+
+    <!-- ============ 登录后：应用视图 ============ -->
+    <div class="app-view" id="appView" hidden>
+      <div class="app-header">
+        <div class="app-user">
+          <span class="app-email" id="appEmail"></span>
+          <span class="api-status" id="apiStatus2" role="status" aria-live="polite">
+            <span class="dot" aria-hidden="true"></span><span id="apiStatusText2">后端：检查中…</span>
+          </span>
+        </div>
+        <button class="app-logout" id="logoutBtn2" type="button">退出登录</button>
+      </div>
+
+      <nav class="app-nav" id="appNav" role="tablist" aria-label="邮件">
+        <button class="app-tab" role="tab" data-view="mailbox" aria-selected="true">
+          <span class="t-ico">📥</span>收件箱
+        </button>
+        <button class="app-tab" role="tab" data-view="compose" aria-selected="false">
+          <span class="t-ico">✍️</span>写邮件
+        </button>
+        <button class="app-tab" role="tab" data-view="account" aria-selected="false">
+          <span class="t-ico">👤</span>账户
+        </button>
+      </nav>
+
+      <!-- 收件箱 -->
+      <section class="app-panel" id="view-mailbox" role="tabpanel">
+        <div class="folders" id="folderBar" role="tablist" aria-label="邮件文件夹"></div>
+        <div class="mail-list" id="mailList"></div>
+        <div class="mail-view" id="mailView" hidden></div>
+        <div class="status" id="mailStatus"></div>
+      </section>
+
+      <!-- 写邮件 -->
+      <section class="app-panel" id="view-compose" role="tabpanel" hidden>
+        <div class="field">
+          <label for="sendTo">收件人</label>
+          <input class="inp" id="sendTo" type="email" placeholder="someone@example.com">
+        </div>
+        <div class="field">
+          <label for="sendSubject">主题</label>
+          <input class="inp" id="sendSubject" type="text" placeholder="主题">
+        </div>
+        <div class="field">
+          <label for="sendText">正文</label>
+          <textarea class="inp" id="sendText" rows="8" placeholder="写点什么…"></textarea>
+        </div>
+        <button class="send-btn" id="sendBtn" type="button">发送</button>
+        <div class="status" id="sendStatus"></div>
+      </section>
+
+      <!-- 账户 -->
+      <section class="app-panel" id="view-account" role="tabpanel" hidden>
+        <div class="account-card">
+          <div class="account-row"><span>邮箱地址</span><strong id="acctEmail"></strong></div>
+          <div class="account-row"><span>用户名</span><strong id="acctName"></strong></div>
+          <div class="account-row"><span>头像</span><strong id="acctAvatar">-</strong></div>
+        </div>
+
+        <div class="attach" id="attachBox" hidden>
+          <div class="attach-head">
+            <strong>附件（对象存储）</strong>
+            <span class="attach-note">上传后可在附件列表中管理</span>
+          </div>
+          <input type="file" id="attachInput" />
+          <div class="attach-list" id="attachList"></div>
+          <div class="status" id="attachStatus"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div id="idleMarquee" aria-hidden="true"><span id="marqueeText"></span></div>
@@ -683,11 +886,15 @@
 
       /* ---------- 后端健康检查（来自 index.html 的接口实现） ---------- */
       function renderApiStatus(state, detail) {
-        const el = $("apiStatus");
-        const text = $("apiStatusText");
-        el.classList.toggle("ok", state === "ok");
-        el.classList.toggle("err", state === "err");
-        text.textContent = detail || (state === "ok" ? "后端已连接" : state === "err" ? "后端无法连接" : "后端：检查中…");
+        const label = detail || (state === "ok" ? "后端已连接" : state === "err" ? "后端无法连接" : "后端：检查中…");
+        ["apiStatus", "apiStatus2"].forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.classList.toggle("ok", state === "ok");
+          el.classList.toggle("err", state === "err");
+          const text = el.querySelector("span:last-child");
+          if (text) text.textContent = label;
+        });
       }
 
       async function checkBackend() {
@@ -742,6 +949,12 @@
         $("confirmField").hidden = !registering;
         confirmInput.required = registering;
         passwordInput.autocomplete = registering ? "new-password" : "current-password";
+
+        // 登录用完整邮箱，注册用用户名
+        usernameInput.placeholder = registering ? "例如 klakstun" : "you@klakstun.xyz";
+        $("usernameLabel").textContent = registering ? "邮箱用户名" : "邮箱地址";
+        $("domainSuffix").style.display = registering ? "" : "none";
+        if (!registering) { usernameInput.removeAttribute("maxlength"); }
         $("passwordHelp").textContent = registering
           ? "建议使用至少 12 位的独立密码。"
           : "请输入账户密码。";
@@ -1031,6 +1244,7 @@
       }
 
       usernameInput.addEventListener("input", () => {
+        if (mode !== "register") return;  /* 登录模式：填的是完整邮箱，不做用户名归一化 */
         const start = usernameInput.selectionStart;
         const end = usernameInput.selectionEnd;
         const normalized = usernameInput.value.toLowerCase().replace(/\s/g, "");
@@ -1043,7 +1257,9 @@
         }
         validateUsername(false);
       });
-      usernameInput.addEventListener("blur", () => { validateUsername(true); });
+      usernameInput.addEventListener("blur", () => {
+        if (mode === "register") validateUsername(true);
+      });
 
       passwordInput.addEventListener("input", () => {
         validatePassword(false);
@@ -1105,26 +1321,310 @@
         if (e.target === helloDialog) helloDialog.close();
       });
 
-      form.addEventListener("submit", (event) => {
+      /* ---------- 登录状态（内存里存 token，刷新即失效） ---------- */
+      let sessionToken = null;
+
+      function signedIn(token, user) {
+        sessionToken = token;
+        $("appEmail").textContent = user.email;
+        $("acctEmail").textContent = user.email;
+        $("acctName").textContent = user.username;
+        $("acctAvatar").textContent = "K";
+        $("authView").hidden = true;
+        $("appView").hidden = false;
+        document.querySelector("main").classList.add("app-mode");
+        setAppView("mailbox");
+        loadMailbox();
+      }
+
+      function signedOut() {
+        sessionToken = null;
+        $("authView").hidden = false;
+        $("appView").hidden = true;
+        document.querySelector("main").classList.remove("app-mode");
+        $("attachList").innerHTML = "";
+        $("attachStatus").textContent = "";
+        $("sendStatus").textContent = "";
+        $("mailList").innerHTML = "";
+        $("mailView").hidden = true;
+        $("mailStatus").textContent = "";
+        mailFolder = "inbox";
+        setMode("login");
+      }
+
+      /* ---------- 应用内视图切换 ---------- */
+      const appTabs = [...document.querySelectorAll(".app-tab")];
+
+      function setAppView(name) {
+        appTabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === name)));
+        ["mailbox", "compose", "account"].forEach((v) => {
+          const el = $("view-" + v);
+          if (el) el.hidden = v !== name;
+        });
+      }
+
+      appTabs.forEach((t) => t.addEventListener("click", () => setAppView(t.dataset.view)));
+
+      /* ---------- 邮箱（收件箱等） ---------- */
+      const FOLDER_LABELS = {
+        inbox: "收件箱", sent: "已发送", drafts: "草稿", spam: "垃圾邮件"
+      };
+      let mailFolder = "inbox";
+
+      async function loadMailbox() {
+        if (!sessionToken || !window.KlakstunMailAPI) return;
+        try {
+          const overview = await window.KlakstunMailAPI.mailbox(sessionToken);
+          renderFolders(overview.folders);
+        } catch (error) {
+          $("mailStatus").textContent = error.message || "加载邮箱失败。";
+          $("mailStatus").className = "status error";
+        }
+        await loadFolder(mailFolder);
+      }
+
+      function renderFolders(counts) {
+        const bar = $("folderBar");
+        bar.innerHTML = "";
+        Object.keys(FOLDER_LABELS).forEach((name) => {
+          const b = document.createElement("button");
+          b.className = "folder-btn";
+          b.type = "button";
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", String(name === mailFolder));
+          const n = counts?.[name] ?? 0;
+          b.textContent = `${FOLDER_LABELS[name]}${n ? " " + n : ""}`;
+          b.addEventListener("click", () => { mailFolder = name; loadFolder(name); });
+          bar.appendChild(b);
+        });
+      }
+
+      async function loadFolder(folder) {
+        $("mailView").hidden = true;
+        $("mailList").innerHTML = "";
+        try {
+          const data = await window.KlakstunMailAPI.listMails(sessionToken, folder);
+          if (!data.mails.length) {
+            const empty = document.createElement("div");
+            empty.className = "mail-empty";
+            empty.textContent = "这里还没有邮件。";
+            $("mailList").appendChild(empty);
+            return;
+          }
+          data.mails.forEach((mail) => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "mail-item" + (mail.is_read ? "" : " unread");
+            item.innerHTML =
+              `<span class="from"></span><span class="subj"></span><span class="when"></span>`;
+            item.querySelector(".from").textContent = mail.sender || "（未知发件人）";
+            item.querySelector(".subj").textContent = mail.subject || "（无主题）";
+            item.querySelector(".when").textContent = mail.received_at || "";
+            item.addEventListener("click", () => openMail(mail.id));
+            $("mailList").appendChild(item);
+          });
+        } catch (error) {
+          $("mailStatus").textContent = error.message || "读取邮件失败。";
+          $("mailStatus").className = "status error";
+        }
+      }
+
+      async function openMail(id) {
+        try {
+          const data = await window.KlakstunMailAPI.readMail(sessionToken, id);
+          const m = data.mail;
+          const view = $("mailView");
+          view.innerHTML =
+            `<h4></h4><div class="meta"></div><div class="body"></div>` +
+            `<div class="actions"><button data-act="del">删除</button><button data-act="close">关闭</button></div>`;
+          view.querySelector("h4").textContent = m.subject || "（无主题）";
+          view.querySelector(".meta").textContent =
+            `${m.sender || "（未知发件人）"} → ${m.recipients || ""} · ${m.received_at || ""}`;
+          view.querySelector(".body").textContent = m.body || "（空）";
+          view.hidden = false;
+
+          view.querySelector('[data-act="del"]').addEventListener("click", async () => {
+            await window.KlakstunMailAPI.deleteMail(sessionToken, id);
+            view.hidden = true;
+            loadFolder(mailFolder);
+          });
+          view.querySelector('[data-act="close"]').addEventListener("click", () => { view.hidden = true; });
+
+          if (!m.is_read) {
+            await window.KlakstunMailAPI.markRead(sessionToken, id);
+            loadFolder(mailFolder);
+          }
+        } catch (error) {
+          $("mailStatus").textContent = error.message || "打开邮件失败。";
+          $("mailStatus").className = "status error";
+        }
+      }
+
+      /* ---------- 发信 ---------- */
+      $("sendBtn").addEventListener("click", async () => {
+        const status = $("sendStatus");
+        const to = $("sendTo").value.trim();
+        const subject = $("sendSubject").value.trim();
+        const text = $("sendText").value;
+
+        if (!to || !subject || !text.trim()) {
+          status.textContent = "收件人、主题、正文都要填。";
+          status.className = "status error";
+          return;
+        }
+
+        const btn = $("sendBtn");
+        btn.disabled = true;
+        status.textContent = "发送中…";
+        status.className = "status";
+
+        try {
+          const result = await window.KlakstunMailAPI.sendMail(sessionToken, { to, subject, text });
+          status.textContent = `已发送（${result.id || "ok"}）`;
+          status.className = "status success";
+          $("sendSubject").value = "";
+          $("sendText").value = "";
+        } catch (error) {
+          status.textContent = error.message || "发送失败。";
+          status.className = "status error";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ---------- 附件上传 ---------- */
+      $("attachInput").addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file || !sessionToken) return;
+
+        const status = $("attachStatus");
+        status.textContent = "上传中…";
+        status.className = "status";
+
+        try {
+          const meta = await window.KlakstunMailAPI.uploadAttachment(sessionToken, file);
+          status.textContent = `已上传：${file.name}（${meta.size} 字节）`;
+          status.className = "status success";
+          addAttachItem(meta.key, file.name);
+        } catch (error) {
+          status.textContent = error.message || "上传失败。";
+          status.className = "status error";
+        } finally {
+          event.target.value = "";
+        }
+      });
+
+      function addAttachItem(key, label) {
+        const row = document.createElement("div");
+        row.className = "attach-item";
+
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = label;
+
+        const dl = document.createElement("button");
+        dl.type = "button";
+        dl.textContent = "下载";
+        dl.addEventListener("click", async () => {
+          try {
+            const blob = await window.KlakstunMailAPI.downloadAttachment(sessionToken, key);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = label;
+            a.click();
+            URL.revokeObjectURL(url);
+          } catch (error) {
+            $("attachStatus").textContent = error.message || "下载失败。";
+            $("attachStatus").className = "status error";
+          }
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "删除";
+        del.addEventListener("click", async () => {
+          try {
+            await window.KlakstunMailAPI.deleteAttachment(sessionToken, key);
+            row.remove();
+          } catch (error) {
+            $("attachStatus").textContent = error.message || "删除失败。";
+            $("attachStatus").className = "status error";
+          }
+        });
+
+        row.append(name, dl, del);
+        $("attachList").appendChild(row);
+      }
+
+      async function doLogout() {
+        const token = sessionToken;
+        signedOut();
+        setStatus("已退出登录。", "");
+        if (token && window.KlakstunMailAPI?.logout) {
+          try { await window.KlakstunMailAPI.logout(token); } catch (e) {}
+        }
+      }
+
+      $("logoutBtn2").addEventListener("click", doLogout);
+
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const username = usernameInput.value.trim().toLowerCase();
+
+        // 登录模式：用户名框里填完整邮箱地址
+        const raw = usernameInput.value.trim();
+        const username = mode === "register" ? raw.toLowerCase() : raw.toLowerCase();
         const password = passwordInput.value;
 
-        const okU = validateUsername(true);
-        const okP = validatePassword(true);
-        const okC = validateConfirm(true);
+        if (mode === "register") {
+          const okU = validateUsername(true);
+          const okP = validatePassword(true);
+          const okC = validateConfirm(true);
+          if (!okU) { usernameInput.focus(); return; }
+          if (!okP) { passwordInput.focus(); return; }
+          if (!okC) { confirmInput.focus(); return; }
+        } else {
+          if (!username) {
+            setStatus("请输入邮箱地址。", "error");
+            usernameInput.focus();
+            return;
+          }
+          if (!password) {
+            setStatus("请输入密码。", "error");
+            passwordInput.focus();
+            return;
+          }
+        }
 
-        if (!okU) { usernameInput.focus(); return; }
-        if (!okP) { passwordInput.focus(); return; }
-        if (!okC) { confirmInput.focus(); return; }
+        const api = window.KlakstunMailAPI;
+        if (!api || typeof api.register !== "function") {
+          setStatus("未加载 backend-connection.js，无法连接后端。", "error");
+          return;
+        }
 
-        // 原型：真正的建号与登录由后端完成。
-        setStatus(
-          mode === "register"
-            ? `界面验证通过。连接后端后，将创建 ${username}@${emailDomain}。`
-            : "界面验证通过。连接后端后，将验证账户并登录。",
-          "success"
-        );
+        const submitBtn = $("submitBtn");
+        const originalLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "请稍候…";
+
+        try {
+          if (mode === "register") {
+            const result = await api.register({ username, password });
+            setStatus(
+              `已创建 ${result.user.email}。连接已就绪，可以登录了。`,
+              "success"
+            );
+          } else {
+            const result = await api.login({ email: username, password });
+            signedIn(result.token, result.user);
+            setStatus(`登录成功，欢迎回来，${result.user.username}。`, "success");
+          }
+        } catch (error) {
+          setStatus(error.message || "请求失败，请稍后再试。", "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
       });
     })();
   </script>
