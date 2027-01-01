@@ -1,39 +1,387 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7ff">
-  <title>Klakstun Mail</title>
+  <meta name="theme-color" content="#f7f2fa">
+  <meta name="description" content="创建你的 Klakstun Mail 邮箱。">
+  <title>Klakstun Mail — 创建邮箱</title>
   <link rel="stylesheet" href="https://m.klakstun.xyz/material3.css">
-  <link rel="stylesheet" href="./styles.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #6750a4;
+      --on-primary: #fff;
+      --primary-container: #eaddff;
+      --on-primary-container: #21005d;
+      --surface: #f7f2fa;
+      --surface-container: #f0eaf3;
+      --surface-high: #ece6f0;
+      --on-surface: #1d1b20;
+      --on-surface-variant: #49454f;
+      --outline: #79747e;
+      --outline-variant: #cac4d0;
+      --error: #b3261e;
+      --success: #386a20;
+      --shadow: 0 12px 32px rgba(35, 25, 50, .08);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --primary: #d0bcff;
+      --on-primary: #381e72;
+      --primary-container: #4f378b;
+      --on-primary-container: #eaddff;
+      --surface: #141218;
+      --surface-container: #211f26;
+      --surface-high: #2b2930;
+      --on-surface: #e6e0e9;
+      --on-surface-variant: #cac4d0;
+      --outline: #938f99;
+      --outline-variant: #49454f;
+      --error: #f2b8b5;
+      --success: #a8d68d;
+      --shadow: 0 12px 32px rgba(0, 0, 0, .22);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: Roboto, "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      transition: background .2s, color .2s;
+    }
+    input { font: inherit; }
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--primary) 48%, transparent);
+      outline-offset: 2px;
+    }
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; letter-spacing: -.3px; }
+    .brandmark {
+      width: 38px; height: 38px; border-radius: 13px;
+      background: var(--primary); color: var(--on-primary);
+      display: grid; place-items: center; font-size: 20px; font-weight: 800;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .language { color: var(--on-surface-variant); font-size: 13px; }
+    .iconbtn {
+      width: 42px; height: 42px; border: 0; border-radius: 50%;
+      background: transparent; color: var(--on-surface-variant);
+      cursor: pointer; font-size: 19px;
+    }
+    .iconbtn:hover { background: var(--surface-high); }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 28px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(380px, 470px);
+      gap: 72px;
+      align-items: center;
+      min-height: calc(100vh - 120px);
+    }
+    .intro { padding: 20px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 12px; border-radius: 999px;
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-size: 12px; font-weight: 650;
+    }
+    .intro h1 {
+      font-size: clamp(38px, 5vw, 58px); line-height: 1.12;
+      letter-spacing: -1.8px; margin: 24px 0 18px; max-width: 590px;
+    }
+    .intro h1 span { color: var(--primary); }
+    .lead { font-size: 17px; line-height: 1.8; color: var(--on-surface-variant); max-width: 520px; }
+    .features { display: grid; gap: 18px; margin-top: 42px; max-width: 470px; }
+    .feature { display: flex; gap: 15px; align-items: flex-start; }
+    .feature-icon {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: var(--surface-container); display: grid; place-items: center;
+      color: var(--primary); font-size: 19px; flex: none;
+    }
+    .feature strong { display: block; font-size: 14px; margin: 2px 0 5px; }
+    .feature small { font-size: 13px; color: var(--on-surface-variant); line-height: 1.5; }
+    .card {
+      background: var(--surface-container); border: 1px solid var(--outline-variant);
+      border-radius: 30px; padding: 30px; box-shadow: var(--shadow);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .card h2 { font-size: 25px; letter-spacing: -.5px; margin: 0 0 7px; }
+    .muted { color: var(--on-surface-variant); font-size: 13px; line-height: 1.5; }
+    .step {
+      font-size: 12px; color: var(--on-surface-variant);
+      background: var(--surface-high); padding: 7px 11px;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; padding: 4px;
+      border-radius: 999px; background: var(--surface-high); margin: 22px 0 24px;
+    }
+    .tab {
+      border: 0; border-radius: 999px; padding: 11px 8px;
+      background: transparent; color: var(--on-surface-variant);
+      font-size: 14px; cursor: pointer; transition: background .18s, color .18s;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--primary-container); color: var(--on-primary-container); font-weight: 650;
+    }
+    .field { margin: 17px 0; }
+    .field label { display: block; font-size: 13px; color: var(--on-surface-variant); margin: 0 0 8px 3px; }
+    .inputwrap {
+      display: flex; align-items: center; min-height: 54px;
+      border: 1px solid var(--outline); border-radius: 13px;
+      background: var(--surface); overflow: hidden;
+      transition: border .15s, box-shadow .15s;
+    }
+    .inputwrap:focus-within {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+    .inputwrap input {
+      min-width: 0; width: 100%; height: 52px; border: 0; outline: 0;
+      background: transparent; color: var(--on-surface); padding: 0 15px; font-size: 15px;
+    }
+    .inputwrap input:focus-visible { outline: 0; }
+    .suffix { padding: 0 14px 0 5px; color: var(--on-surface-variant); font-size: 13px; white-space: nowrap; }
+    .helper { font-size: 12px; color: var(--on-surface-variant); margin: 7px 3px 0; min-height: 17px; }
+    .password-toggle {
+      flex: none; border: 0; background: transparent; color: var(--on-surface-variant);
+      padding: 10px 14px; cursor: pointer;
+    }
+    /* Layout only: visual appearance comes from the Material 3 filled button. */
+    .submit-action { width: 100%; height: 52px; margin-top: 12px; }
+    .terms { font-size: 11px; line-height: 1.6; color: var(--on-surface-variant); text-align: center; margin: 17px 4px 0; }
+    .status { font-size: 13px; min-height: 19px; margin: 12px 2px 0; color: var(--on-surface-variant); }
+    .status.error { color: var(--error); }
+    .status.success { color: var(--success); }
+    .footer { text-align: center; color: var(--on-surface-variant); font-size: 11px; margin-top: 24px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 850px) {
+      main { grid-template-columns: 1fr; gap: 28px; max-width: 560px; padding-top: 24px; }
+      .intro { padding: 10px 0 0; }
+      .intro h1 { font-size: 40px; margin: 17px 0 12px; }
+      .lead { font-size: 15px; }
+      .features { display: none; }
+      .card { padding: 25px; }
+      .topbar { padding: 0 20px; }
+    }
+    @media (max-width: 420px) {
+      main { padding: 12px 16px 36px; }
+      .card { padding: 22px 18px; border-radius: 24px; }
+      .intro h1 { font-size: 34px; }
+      .topbar { height: 62px; }
+      .brandmark { width: 34px; height: 34px; }
+      .language { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <main class="page">
-    <section class="mail-panel" aria-labelledby="page-title">
-      <p class="eyebrow">MAIL SERVICE</p>
-      <h1 id="page-title">Klakstun Mail</h1>
-      <p class="muted">A simple account interface prototype.</p>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark" aria-hidden="true">K</div><span>Klakstun Mail</span></div>
+    <div class="top-actions">
+      <span class="language">简体中文</span>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="切换深色主题" title="切换主题">☾</button>
+    </div>
+  </header>
 
-      <form id="account-form" novalidate>
-        <label for="username">Email username</label>
-        <div class="address-field">
-          <input id="username" name="username" type="text"
-                 autocomplete="username" placeholder="user">
-          <span aria-hidden="true">@klakstun.xyz</span>
+  <main>
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="eyebrow">✦ YOUR MAIL, YOUR SPACE</div>
+      <h1 id="intro-title">让沟通，回到<br><span>简单而自由。</span></h1>
+      <p class="lead">创建你的 Klakstun 邮箱。一个属于自己的地址，用来连接日常、工作与灵感。</p>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">✉</div>
+          <div><strong>专属邮箱地址</strong><small>使用你喜欢的用户名，拥有 @klakstun.xyz 邮箱。</small></div>
         </div>
-        <p class="hint">Example address: user@klakstun.xyz</p>
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">⌁</div>
+          <div><strong>简洁清晰的体验</strong><small>把重要内容留在前面，让界面保持轻盈。</small></div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">◈</div>
+          <div><strong>账户由你管理</strong><small>账户与邮件服务由 Klakstun Mail 系统提供。</small></div>
+        </div>
+      </div>
+    </section>
 
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password"
-               autocomplete="new-password" placeholder="Enter a password">
+    <section class="card" aria-label="邮箱账户表单">
+      <div class="card-head">
+        <div>
+          <h2 id="formTitle">创建邮箱</h2>
+          <div class="muted" id="formSubtitle">几步完成，开启你的新邮箱。</div>
+        </div>
+        <span class="step" id="stepLabel">STEP 01 / 01</span>
+      </div>
 
-        <button type="submit">Continue</button>
-        <p id="form-message" class="hint" role="status" aria-live="polite"></p>
+      <div class="tabs" role="tablist" aria-label="账户操作">
+        <button class="tab" id="registerTab" type="button" role="tab" aria-selected="true" aria-controls="mailForm">创建账户</button>
+        <button class="tab" id="loginTab" type="button" role="tab" aria-selected="false" aria-controls="mailForm">登录</button>
+      </div>
+
+      <form id="mailForm" novalidate>
+        <div class="field">
+          <label for="username">邮箱用户名</label>
+          <div class="inputwrap">
+            <input id="username" name="username" type="text" placeholder="例如 klakstun"
+              autocomplete="username" maxlength="32" autocapitalize="none" spellcheck="false" required>
+            <span class="suffix">@klakstun.xyz</span>
+          </div>
+          <div class="helper" id="usernameHelp">3–32 位，小写字母、数字及 . _ -</div>
+        </div>
+
+        <div class="field">
+          <label for="password">密码</label>
+          <div class="inputwrap">
+            <input id="password" name="password" type="password" placeholder="输入密码"
+              autocomplete="new-password" maxlength="128" required>
+            <button class="password-toggle" type="button" data-target="password" aria-label="显示密码" aria-pressed="false">◉</button>
+          </div>
+          <div class="helper" id="passwordHelp">建议使用至少 12 位的独立密码。</div>
+        </div>
+
+        <div class="field" id="confirmField">
+          <label for="confirmPassword">确认密码</label>
+          <div class="inputwrap">
+            <input id="confirmPassword" name="confirmPassword" type="password"
+              placeholder="再次输入密码" autocomplete="new-password" maxlength="128" required>
+            <button class="password-toggle" type="button" data-target="confirmPassword" aria-label="显示确认密码" aria-pressed="false">◉</button>
+          </div>
+          <div class="helper">再次输入，确保两次密码一致。</div>
+        </div>
+
+        <button class="submit-action" id="submitBtn" type="submit">创建邮箱</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
       </form>
+      <div class="terms" id="terms">点击“创建邮箱”即表示你同意遵守 Klakstun Mail 的服务规则。</div>
+      <div class="footer">Klakstun Mail · mail.klakstun.xyz</div>
     </section>
   </main>
+
   <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const form = $("mailForm");
+      const usernameInput = $("username");
+      const passwordInput = $("password");
+      const confirmInput = $("confirmPassword");
+      const emailDomain = window.MAIL_CONFIG?.emailDomain || "klakstun.xyz";
+      let mode = "register";
+
+      function setStatus(message, type = "") {
+        const status = $("status");
+        status.textContent = message;
+        status.className = `status ${type}`.trim();
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const registering = mode === "register";
+        $("registerTab").setAttribute("aria-selected", String(registering));
+        $("loginTab").setAttribute("aria-selected", String(!registering));
+        $("formTitle").textContent = registering ? "创建邮箱" : "欢迎回来";
+        $("formSubtitle").textContent = registering
+          ? "几步完成，开启你的新邮箱。"
+          : "登录 Klakstun Mail 账户。";
+        $("stepLabel").textContent = registering ? "STEP 01 / 01" : "ACCOUNT";
+        $("confirmField").hidden = !registering;
+        confirmInput.required = registering;
+        passwordInput.autocomplete = registering ? "new-password" : "current-password";
+        $("passwordHelp").textContent = registering
+          ? "建议使用至少 12 位的独立密码。"
+          : "请输入账户密码。";
+        $("submitBtn").textContent = registering ? "创建邮箱" : "登录";
+        $("terms").hidden = !registering;
+        setStatus("");
+      }
+
+      $("registerTab").addEventListener("click", () => setMode("register"));
+      $("loginTab").addEventListener("click", () => setMode("login"));
+
+      $("themeToggle").addEventListener("click", () => {
+        const dark = document.documentElement.dataset.theme !== "dark";
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        $("themeToggle").textContent = dark ? "☀" : "☾";
+        $("themeToggle").setAttribute("aria-label", dark ? "切换浅色主题" : "切换深色主题");
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#141218" : "#f7f2fa";
+      });
+
+      document.querySelectorAll(".password-toggle").forEach((button) => {
+        button.addEventListener("click", () => {
+          const input = $(button.dataset.target);
+          const showing = input.type === "password";
+          input.type = showing ? "text" : "password";
+          button.setAttribute("aria-pressed", String(showing));
+          button.setAttribute("aria-label", showing ? "隐藏密码" : "显示密码");
+        });
+      });
+
+      usernameInput.addEventListener("input", () => {
+        const start = usernameInput.selectionStart;
+        const end = usernameInput.selectionEnd;
+        const normalized = usernameInput.value.toLowerCase().replace(/\s/g, "");
+        if (usernameInput.value !== normalized) {
+          usernameInput.value = normalized;
+          usernameInput.setSelectionRange(Math.min(start, normalized.length), Math.min(end, normalized.length));
+        }
+        $("usernameHelp").textContent = normalized
+          ? `邮箱预览：${normalized}@${emailDomain}`
+          : "3–32 位，小写字母、数字及 . _ -";
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const username = usernameInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+
+        if (!/^[a-z0-9](?:[a-z0-9._-]{1,30}[a-z0-9])$/.test(username)) {
+          setStatus("用户名格式不正确：需为 3–32 位，并以字母或数字开头和结尾。", "error");
+          usernameInput.focus();
+          return;
+        }
+        if (!password) {
+          setStatus("请输入密码。", "error");
+          passwordInput.focus();
+          return;
+        }
+        if (mode === "register" && password.length < 12) {
+          setStatus("密码至少需要 12 个字符。", "error");
+          passwordInput.focus();
+          return;
+        }
+        if (mode === "register" && password !== confirmInput.value) {
+          setStatus("两次输入的密码不一致。", "error");
+          confirmInput.focus();
+          return;
+        }
+
+        // Prototype only: real account creation and authentication must be handled by the backend.
+        setStatus(
+          mode === "register"
+            ? `界面验证通过。连接后端后，将创建 ${username}@${emailDomain}。`
+            : "界面验证通过。连接后端后，将验证账户并登录。",
+          "success"
+        );
+      });
+    })();
+  </script>
 </body>
 </html>

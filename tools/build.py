@@ -36,7 +36,6 @@ def is_forbidden(relative: str) -> bool:
     if any(part in FORBIDDEN_DIRS for part in path.parts):
         return True
 
-    # Never package real or example environment files.
     if path.name == ".env" or path.name.startswith(".env."):
         return True
 
@@ -55,7 +54,6 @@ def is_ignored(relative: str, patterns: list[str]) -> bool:
         if not rule:
             continue
 
-        # Directory rules apply to every descendant.
         matched = (
             fnmatchcase(relative, rule)
             or relative == rule
@@ -85,13 +83,10 @@ def main() -> None:
     for source in ROOT.rglob("*"):
         if source == OUTPUT or OUTPUT in source.parents:
             continue
-
-        # Avoid following symlinks into paths outside the project.
         if source.is_symlink() or not source.is_file():
             continue
 
         relative = source.relative_to(ROOT).as_posix()
-
         if is_forbidden(relative) or is_ignored(relative, patterns):
             skipped += 1
             continue
@@ -101,25 +96,19 @@ def main() -> None:
         shutil.copy2(source, target)
         copied += 1
 
-    # Fail closed if a forbidden file somehow reached the output.
     leaked = [
         path.relative_to(OUTPUT).as_posix()
         for path in OUTPUT.rglob("*")
-        if path.is_file()
-        and is_forbidden(path.relative_to(OUTPUT).as_posix())
+        if path.is_file() and is_forbidden(path.relative_to(OUTPUT).as_posix())
     ]
 
     if leaked:
         shutil.rmtree(OUTPUT)
         raise RuntimeError(
-            "Build aborted: forbidden files found in output: "
-            + ", ".join(leaked)
+            "Build aborted: forbidden files found in output: " + ", ".join(leaked)
         )
 
-    print(
-        f"Build complete: {copied} files copied, "
-        f"{skipped} files ignored. Output: {OUTPUT}"
-    )
+    print(f"Build complete: {copied} files copied, {skipped} files ignored. Output: {OUTPUT}")
 
 
 if __name__ == "__main__":
