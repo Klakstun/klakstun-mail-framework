@@ -1,0 +1,21 @@
+name = "klakstun-mail-framework"
+main = "worker-api/index.js"
+compatibility_date = "2027-01-01"
+
+# D1：users / sessions / mails
+[[d1_databases]]
+binding = "DB"
+database_name = "klakstun-mail"
+# filled by Cloudflare when you pick the database in the dashboard
+database_id = "REPLACE_ME"
+
+# R2：附件
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "r1-01"
+
+[vars]
+EMAIL_DOMAIN = "klakstun.xyz"
+CORS_ORIGINS = "https://mail.klakstun.xyz,http://localhost:5500,http://127.0.0.1:5500"
+R2_PREFIX = "do-no-delete"
+MAIL_FROM = "Klakstun Mail <no-reply@klakstun.xyz>"

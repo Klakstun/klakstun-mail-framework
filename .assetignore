@@ -35,3 +35,8 @@ Thumbs.db
 
 # Private technical notes
 .docs/
+
+# Worker code is not a static asset
+worker-api/
+worker/
+wrangler.toml
